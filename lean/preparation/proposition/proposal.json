@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "OEIS A392095 uses a natural-valued array $T\\colon\\mathbb N\\times\\mathbb N\\to\\mathbb N$ with the following rules for every $n,k\\ge 0$.\n\n$$\nT(0,k)=1,\\qquad T(n+1,k)=T(n,k+1)+\\sum_{j=0}^{k}T(n,j)T(k-j,0).\n$$",
+      "id": "array-definition",
+      "lean_fragment": "def A392095IsArray (T : ℕ → ℕ → ℕ) : Prop :=\n  (∀ k, T 0 k = 1) ∧ ∀ n k,\n    T (n + 1) k = T n (k + 1) + ∑ j ∈ range (k + 1), T n j * T (k - j) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Row, column, and sequence indices start at $0$. The sum includes both $j=0$ and $j=k$.",
+      "id": "index-and-summation-bounds",
+      "lean_fragment": "    T (n + 1) k = T n (k + 1) + ∑ j ∈ range (k + 1), T n j * T (k - j) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The generating series $F\\in\\mathbb Q[[X]]$ for OEIS A088713 is specified by\n\n$$\nF(0)=1,\\qquad F\\bigl(XF(X)^{-1}\\bigr)=(1-X)^{-1}.\n$$\n\nThe inverses are multiplicative inverses of formal power series. The factor $X$ makes the inner series have zero constant coefficient, so the outer $F$ is evaluated by formal substitution.",
+      "id": "normalized-source-definition",
+      "lean_fragment": "def A088713IsSource (F : PowerSeries ℚ) : Prop :=\n  constantCoeff F = 1 ∧\n    F.subst (X * invOfUnit F 1) = invOfUnit (1 - X) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there exists a unique total array $T$ satisfying the recurrence and a unique $F$ satisfying the normalized series equation.",
+      "id": "array-and-series-existence-uniqueness",
+      "lean_fragment": "  ∃ (T : ℕ → ℕ → ℕ) (F : PowerSeries ℚ),\n    A392095IsArray T ∧ (∀ T', A392095IsArray T' → T' = T) ∧\n    A088713IsSource F ∧ (∀ F', A088713IsSource F' → F' = F) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove also that there is a unique sequence $b\\colon\\mathbb N\\to\\mathbb N$ whose series $\\sum_{m\\ge 0} b(m)X^m$, with coefficients viewed in $\\mathbb Q$, satisfies that equation and normalization.",
+      "id": "natural-coefficient-sequence",
+      "lean_fragment": "    ∃ b : ℕ → ℕ,\n      A088713IsSource (PowerSeries.mk fun m => (b m : ℚ)) ∧\n      (∀ b' : ℕ → ℕ, A088713IsSource (PowerSeries.mk fun m => (b' m : ℚ)) → b' = b) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $b(0)=1$, that $[X^m]F=b(m)$ for every $m\\ge 0$, and that",
+      "id": "normalization-and-all-coefficients",
+      "lean_fragment": "      b 0 = 1 ∧ (∀ m, coeff m F = (b m : ℚ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT(n,0)=b(n+1)\\qquad\\text{for every } n\\ge 0.\n$$",
+      "id": "shifted-first-column",
+      "lean_fragment": "      b 0 = 1 ∧ (∀ m, coeff m F = (b m : ℚ)) ∧\n      ∀ n, T n 0 = b (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-421255a91ecf18838fd196150f77bd8f34a6e5c8",
+  "reading": {
+    "en": {
+      "contribution": "The target records the exact shifted identity with the existence and uniqueness of the total array, normalized rational series, and natural coefficient sequence.",
+      "credit": "Mikhail Kurkov stated the A392095 conjecture. Paul D. Hanna supplied the A088713 generating-series equation. Trureturing supplies the archived full formulation and its later Lean proof.",
+      "motivation": "The first-column conjecture connects an array recurrence to the coefficients of an independently defined formal power series.",
+      "statement": "OEIS A392095 uses a natural-valued array $T\\colon\\mathbb N\\times\\mathbb N\\to\\mathbb N$ with the following rules for every $n,k\\ge 0$.\n\n$$\nT(0,k)=1,\\qquad T(n+1,k)=T(n,k+1)+\\sum_{j=0}^{k}T(n,j)T(k-j,0).\n$$\n\nThe generating series $F\\in\\mathbb Q[[X]]$ for OEIS A088713 is specified by\n\n$$\nF(0)=1,\\qquad F\\bigl(XF(X)^{-1}\\bigr)=(1-X)^{-1}.\n$$\n\nThe inverses are multiplicative inverses of formal power series. The factor $X$ makes the inner series have zero constant coefficient, so the outer $F$ is evaluated by formal substitution.\n\nKurkov conjectured that the first-column entry $T(n,0)$ equals the term of A088713 at index $n+1$. Prove that there exists a unique total array $T$ satisfying the recurrence and a unique $F$ satisfying the normalized series equation. Prove also that there is a unique sequence $b\\colon\\mathbb N\\to\\mathbb N$ whose series $\\sum_{m\\ge 0} b(m)X^m$, with coefficients viewed in $\\mathbb Q$, satisfies that equation and normalization. Show that $b(0)=1$, that $[X^m]F=b(m)$ for every $m\\ge 0$, and that\n\n$$\nT(n,0)=b(n+1)\\qquad\\text{for every } n\\ge 0.\n$$",
+      "title": "Kurkov’s first-column conjecture linking OEIS A392095 and A088713"
+    },
+    "zh": {
+      "contribution": "目标记录精确的下标平移等式，并保留档案中全域数组、归一化有理形式幂级数和自然数系数数列的存在唯一性。",
+      "credit": "Mikhail Kurkov 在 OEIS A392095 提出首列猜想。Paul D. Hanna 在 A088713 给出生成级数方程。Trureturing 档案保留完整形式化范围和后续 Lean 证明。",
+      "motivation": "首列猜想把反对角线数组递推得到的首列与独立定义的形式幂级数系数联系起来。",
+      "statement": "OEIS A392095 所用的数组 $T\\colon\\mathbb N\\times\\mathbb N\\to\\mathbb N$ 对所有 $n,k\\ge 0$ 满足下列规则。\n\n$$\nT(0,k)=1,\\qquad T(n+1,k)=T(n,k+1)+\\sum_{j=0}^{k}T(n,j)T(k-j,0).\n$$\n\nOEIS A088713 的生成级数 $F\\in\\mathbb Q[[X]]$ 由下列条件指定。\n\n$$\nF(0)=1,\\qquad F\\bigl(XF(X)^{-1}\\bigr)=(1-X)^{-1}.\n$$\n\n式中逆元均指形式幂级数的乘法逆元。内层级数因含因子 $X$ 而常数项为零，因此可对外层 $F$ 作形式代入。\n\nKurkov 猜想，首列元素 $T(n,0)$ 等于 A088713 中下标为 $n+1$ 的项。证明满足上述递推的全域数组 $T$ 存在且唯一，满足上述归一化方程的 $F$ 也存在且唯一。再证明存在唯一的数列 $b\\colon\\mathbb N\\to\\mathbb N$，使得系数视为有理数的级数 $\\sum_{m\\ge 0} b(m)X^m$ 满足同一方程及归一化条件。证明 $b(0)=1$，对每个 $m\\ge 0$ 有 $[X^m]F=b(m)$，并且\n\n$$\nT(n,0)=b(n+1)\\qquad\\text{对所有 } n\\ge 0.\n$$",
+      "title": "Kurkov 关于 OEIS A392095 首列与 A088713 的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150706-8CAC-kurkov-a392095-first-column-a088713",
+  "review_scope": {
+    "boundary_cases": "Row zero is all ones. The sum at k=0 has one summand. The constant coefficient and b(0) are one. The identity at n=0 uses b(1).",
+    "correspondence": {
+      "conclusion": "All three objects exist uniquely. The zeroth term and every coefficient match the requirements, and the shifted first-column identity holds at every natural n.",
+      "correspondence": "Writing the positive row index as n+1 produces the frozen recurrence. Finset.range includes both endpoints, and invOfUnit and subst express the formal equation.",
+      "definitions": "The total natural array and normalized rational source are separate predicates. The natural coefficients of b are cast into the rational series field.",
+      "hypotheses": "The recurrence constrains the array witness and the normalization and equation constrain source witnesses. The target has no external mathematical premises.",
+      "reviewer": "site-review-kiUezDCzVLzQdKkIrbuAfei9-Y-NP7fjkTz8z1SITIY",
+      "scope": "The A392095 entry poses one conjecture. The existence, uniqueness and coefficient commitments are part of the archived formulation. A088713 supplies the defining reference.",
+      "source_statement": "A392095 FORMULA states the shifted identity. NAME gives the recurrence and all-ones row. The linked A088713 NAME gives the source equation."
+    },
+    "dependencies": "The target uses Mathlib finite sums and formal series. The fixed Trureturing result supplies the proof citation, with production CI responsible for acceptance.",
+    "domains": "Rows, columns, and sequence indices and values are naturals. The formal series and extracted coefficients use the rationals.",
+    "nonvacuity": "The target explicitly supplies the array, normalized series and natural coefficient sequence as existential witnesses and certifies their respective defining conditions.",
+    "preparer": "site-publication-421255a91ecf18838fd196150f77bd8f34a6e5c8",
+    "reviewer": "site-review-kiUezDCzVLzQdKkIrbuAfei9-Y-NP7fjkTz8z1SITIY",
+    "source_sha256": "a0fe7634405250fa8098290dae1b8e5bc1a14d77f9cdbd376073c5c991f6f100",
+    "target_digest": "def1f5b53bd92ad13fff7c1d800110c34de05c567a7c02b77310c597e7e9b9e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "OEIS A392095 FORMULA (%F), “Conjecture: A(n,0) = A088713(n+1).” NAME (%N) gives the recurrence and the all-ones row at index zero. The first index in OFFSET (%O) is 0.",
+    "path": "README.md",
+    "prior_credit": "Kurkov posed the first-column identity in OEIS A392095. Hanna supplied the defining generating-series equation in OEIS A088713. The fixed TrureTuring declaration result proves the identity at every natural index, as well as existence and uniqueness of the array, the normalized rational series and its natural coefficient sequence.",
+    "revision": "421255a91ecf18838fd196150f77bd8f34a6e5c8",
+    "sha256": "a0fe7634405250fa8098290dae1b8e5bc1a14d77f9cdbd376073c5c991f6f100"
+  },
+  "source_digest": "a0fe7634405250fa8098290dae1b8e5bc1a14d77f9cdbd376073c5c991f6f100",
+  "sources": {
+    "README.md": {
+      "sha256": "a0fe7634405250fa8098290dae1b8e5bc1a14d77f9cdbd376073c5c991f6f100"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset PowerSeries\n\ndef A392095IsArray (T : ℕ → ℕ → ℕ) : Prop :=\n  (∀ k, T 0 k = 1) ∧ ∀ n k,\n    T (n + 1) k = T n (k + 1) + ∑ j ∈ range (k + 1), T n j * T (k - j) 0\n\ndef A088713IsSource (F : PowerSeries ℚ) : Prop :=\n  constantCoeff F = 1 ∧\n    F.subst (X * invOfUnit F 1) = invOfUnit (1 - X) 1\n\ndef wishpool_target_prop : Prop :=\n  ∃ (T : ℕ → ℕ → ℕ) (F : PowerSeries ℚ),\n    A392095IsArray T ∧ (∀ T', A392095IsArray T' → T' = T) ∧\n    A088713IsSource F ∧ (∀ F', A088713IsSource F' → F' = F) ∧\n    ∃ b : ℕ → ℕ,\n      A088713IsSource (PowerSeries.mk fun m => (b m : ℚ)) ∧\n      (∀ b' : ℕ → ℕ, A088713IsSource (PowerSeries.mk fun m => (b' m : ℚ)) → b' = b) ∧\n      b 0 = 1 ∧ (∀ m, coeff m F = (b m : ℚ)) ∧\n      ∀ n, T n 0 = b (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "def1f5b53bd92ad13fff7c1d800110c34de05c567a7c02b77310c597e7e9b9e5"
+  },
+  "target_id": "proposition"
+}

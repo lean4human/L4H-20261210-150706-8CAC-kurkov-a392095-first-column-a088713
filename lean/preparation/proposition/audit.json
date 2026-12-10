@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial row is supplied explicitly. Substituting n=0 in the recurrence gives the rule for row one, including column zero.",
+      "clause": "array-definition",
+      "conclusion": "The zero row is all ones. Row n+1 at column k equals the shifted row-n value plus the sum with second factor T(k−j,0).",
+      "definitions": "T is a total map with natural row and column indices and natural values.",
+      "dependencies": "Finset.range (k+1) includes j from zero to k and the subtraction k−j is within the natural indices.",
+      "hypotheses": "The zero row and recurrence are defining requirements of the array witness.",
+      "nonvacuity": "An existential witness must satisfy both rules. A failure of array existence falsifies the target.",
+      "quantifiers": "The initial condition ranges over every natural k. The recurrence ranges independently over all natural n and k.",
+      "scope_and_credit": "A392095 NAME gives the initial row and original positive-row recurrence. Replacing the row index by n+1 gives the frozen form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 there is exactly one term with j=0, since the two endpoint descriptions coincide.",
+      "clause": "index-and-summation-bounds",
+      "conclusion": "Both endpoint terms are included and the array and sequence indexing admits zero.",
+      "definitions": "Finset.range (k+1) means j < k+1 on natural j, equivalently 0 ≤ j ≤ k.",
+      "dependencies": "The inclusive interpretation uses Finset.range and ordinary natural subtraction under j ≤ k.",
+      "hypotheses": "The natural types and the finite range fix the lower bounds and constrain j ≤ k.",
+      "nonvacuity": "Every summation range contains zero, so none of the stated recurrence instances uses an empty range.",
+      "quantifiers": "For every natural k and n, the finite summation variable j includes all naturals from zero through k.",
+      "scope_and_credit": "A392095 NAME and OFFSET support the indices and sum, and the archive explicitly records the zero start for A088713.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both inverted series have constant coefficient one under normalization. The substituted series has constant coefficient zero.",
+      "clause": "normalized-source-definition",
+      "conclusion": "Lean substitutes X times the reciprocal of F into F and equates the result to the multiplicative reciprocal of 1−X.",
+      "definitions": "F(0) means constantCoeff F. The constant-one unit inverses in Lean represent the two multiplicative reciprocals.",
+      "dependencies": "Mathlib supplies constantCoeff, X, invOfUnit and subst in PowerSeries ℚ. Formal composition requires zero constant term of the inner series here.",
+      "hypotheses": "The normalized predicate specifies F(0)=1. Multiplication by X makes the inner series have constant coefficient zero.",
+      "nonvacuity": "The existential rational witness must satisfy the normalization and equation simultaneously.",
+      "quantifiers": "Each candidate F is a formal series over the rationals and the equation compares whole series, hence all degrees.",
+      "scope_and_credit": "Hanna supplies the quotient-composition equation in A088713 NAME. The archive makes the normalization and formal operations explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full zero row and degree zero are included in the witness certifications and the whole-object comparisons.",
+      "clause": "array-and-series-existence-uniqueness",
+      "conclusion": "A qualifying total array exists uniquely and a normalized rational series exists uniquely independently of the array.",
+      "definitions": "The comparisons use the same array and normalized series predicates as their witness certificates.",
+      "dependencies": "The uniqueness clauses reference A392095IsArray and A088713IsSource with the same domains and rules used for the witnesses.",
+      "hypotheses": "Each uniqueness implication assumes that the competing object satisfies its own predicate. The rational competitor has no integrality requirement.",
+      "nonvacuity": "Existence is asserted directly for both objects, so at-most-one statements cannot suffice.",
+      "quantifiers": "The target supplies existential T and F and universally compares them with all alternative arrays and all alternative rational series.",
+      "scope_and_credit": "The Trureturing archive states both commitments in its full formulation. Kurkov’s FORMULA line supplies the shifted identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degrees include zero. Normalizing the series constrains the zeroth term even before the explicit b(0)=1 conjunct.",
+      "clause": "natural-coefficient-sequence",
+      "conclusion": "There exists exactly one natural-valued sequence whose rational generating series satisfies normalization and the source equation.",
+      "definitions": "PowerSeries.mk forms the series with coefficient at degree m equal to the rational cast of b(m).",
+      "dependencies": "This uses PowerSeries.mk, natural-to-rational casts and the same normalized source predicate used to test F.",
+      "hypotheses": "The uniqueness implication tests a competitor by the normalized source predicate on its rational coefficient series.",
+      "nonvacuity": "The existential clause requires b with the source equation and normalization rather than merely comparing potential sequences.",
+      "quantifiers": "One natural coefficient sequence b exists. Every competing natural sequence whose rational series satisfies the same predicate must equal b.",
+      "scope_and_credit": "The Trureturing full formulation explicitly requires the natural sequence, based on the source series in Hanna’s A088713.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 this comparison agrees with b(0)=1 and constantCoeff F=1. Positive degrees use the very same b.",
+      "clause": "normalization-and-all-coefficients",
+      "conclusion": "The natural zeroth term equals one and, at every degree, F has coefficient equal to the rational image of b(m).",
+      "definitions": "The notation for the degree-m coefficient is coeff m F, and b(m) is cast to the rationals.",
+      "dependencies": "PowerSeries.coeff and the natural-to-rational cast put both sides into ℚ for each degree.",
+      "hypotheses": "Normalization for b and agreement with F are explicit conclusions for the certified witnesses.",
+      "nonvacuity": "These two obligations are direct conjuncts under the actual coefficient witness, and no further pointwise conditions are imposed.",
+      "quantifiers": "Every natural degree m is compared for the same F and b given by the existential witnesses.",
+      "scope_and_credit": "The Trureturing archive records both conditions and notes Hanna’s A088713 begins with a constant coefficient of one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the comparison is with b(1). The distinct degree-zero normalization is b(0)=1.",
+      "clause": "shifted-first-column",
+      "conclusion": "The target affirms equality in natural numbers for the whole first column, shifted on the sequence side by exactly one.",
+      "definitions": "T n 0 is the entry in row n and first column. The sequence term b (n + 1) uses the successor index.",
+      "dependencies": "The comparison is in ℕ, with b linked to the unique F by the preceding rational coefficient comparison.",
+      "hypotheses": "The witnesses satisfy their own array and source requirements. The equality imposes no additional premise on n.",
+      "nonvacuity": "The universal assertion links two actual witnesses whose independent defining conditions are already enforced.",
+      "quantifiers": "For the witnessing array and sequence, the universal n ranges over all natural row indices.",
+      "scope_and_credit": "Kurkov’s A392095 FORMULA states the shifted equality. The later fixed Trureturing theorem proves it for every natural n and supplies the other frozen obligations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3215439c8f5b9d80bee416cbf409d03f672e802dcf5743e0db3a8d9a0e561b06",
+  "repository": "lean4human/L4H-20261210-150706-8CAC-kurkov-a392095-first-column-a088713",
+  "reviewer_operation": "site-review-kiUezDCzVLzQdKkIrbuAfei9-Y-NP7fjkTz8z1SITIY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete A392095 entry, the linked A088713 defining equation, the full Trureturing archive assertion and both decoded translations against the frozen files. The target includes the single stated conjecture and every archived witness obligation, including both sum endpoints, normalized formal substitution, all three existence and uniqueness statements, and coefficient agreement at all degrees. The full A392095 entry contains one independent conjecture.",
+  "source_digest": "a0fe7634405250fa8098290dae1b8e5bc1a14d77f9cdbd376073c5c991f6f100",
+  "target_id": "proposition"
+}

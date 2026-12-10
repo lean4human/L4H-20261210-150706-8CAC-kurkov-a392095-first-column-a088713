@@ -24,6 +24,30 @@
           "value": "该等式把二元数组递推同一个形式幂级数联系起来，并由该级数的系数确定数组首列。"
         }
       },
+      "review": {
+        "boundary_cases": "Row zero is all ones. The sum at k=0 has one summand. The constant coefficient and b(0) are one. The identity at n=0 uses b(1).",
+        "correspondence": {
+          "conclusion": "All three objects exist uniquely. The zeroth term and every coefficient match the requirements, and the shifted first-column identity holds at every natural n.",
+          "correspondence": "Writing the positive row index as n+1 produces the frozen recurrence. Finset.range includes both endpoints, and invOfUnit and subst express the formal equation.",
+          "definitions": "The total natural array and normalized rational source are separate predicates. The natural coefficients of b are cast into the rational series field.",
+          "hypotheses": "The recurrence constrains the array witness and the normalization and equation constrain source witnesses. The target has no external mathematical premises.",
+          "reviewer": "site-review-kiUezDCzVLzQdKkIrbuAfei9-Y-NP7fjkTz8z1SITIY",
+          "scope": "The A392095 entry poses one conjecture. The existence, uniqueness and coefficient commitments are part of the archived formulation. A088713 supplies the defining reference.",
+          "source_statement": "A392095 FORMULA states the shifted identity. NAME gives the recurrence and all-ones row. The linked A088713 NAME gives the source equation."
+        },
+        "dependencies": "The target uses Mathlib finite sums and formal series. The fixed Trureturing result supplies the proof citation, with production CI responsible for acceptance.",
+        "domains": "Rows, columns, and sequence indices and values are naturals. The formal series and extracted coefficients use the rationals.",
+        "evidence": {
+          "audit_sha256": "42ee5c301cba3091ece4f45db3ef5a66b49490aeef00c50f2c818a2a35d571e0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3215439c8f5b9d80bee416cbf409d03f672e802dcf5743e0db3a8d9a0e561b06"
+        },
+        "nonvacuity": "The target explicitly supplies the array, normalized series and natural coefficient sequence as existential witnesses and certifies their respective defining conditions.",
+        "preparer": "site-publication-421255a91ecf18838fd196150f77bd8f34a6e5c8",
+        "reviewer": "site-review-kiUezDCzVLzQdKkIrbuAfei9-Y-NP7fjkTz8z1SITIY",
+        "source_sha256": "a0fe7634405250fa8098290dae1b8e5bc1a14d77f9cdbd376073c5c991f6f100",
+        "target_digest": "def1f5b53bd92ad13fff7c1d800110c34de05c567a7c02b77310c597e7e9b9e5"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "421255a91ecf18838fd196150f77bd8f34a6e5c8",
         "sha256": "a0fe7634405250fa8098290dae1b8e5bc1a14d77f9cdbd376073c5c991f6f100"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "def1f5b53bd92ad13fff7c1d800110c34de05c567a7c02b77310c597e7e9b9e5"
     }
   }
