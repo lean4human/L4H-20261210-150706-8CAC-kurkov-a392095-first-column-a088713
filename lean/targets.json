@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-150706-8CAC-kurkov-a392095-first-column-a088713",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "OEIS A392095 uses a natural-valued array $T\\colon\\mathbb N\\times\\mathbb N\\to\\mathbb N$ with the following rules for every $n,k\\ge 0$.\n\n$$\nT(0,k)=1,\\qquad T(n+1,k)=T(n,k+1)+\\sum_{j=0}^{k}T(n,j)T(k-j,0).\n$$\n\nThe generating series $F\\in\\mathbb Q[[X]]$ for OEIS A088713 is specified by\n\n$$\nF(0)=1,\\qquad F\\bigl(XF(X)^{-1}\\bigr)=(1-X)^{-1}.\n$$\n\nThe inverses are multiplicative inverses of formal power series. The factor $X$ makes the inner series have zero constant coefficient, so the outer $F$ is evaluated by formal substitution.\n\nKurkov conjectured that the first-column entry $T(n,0)$ equals the term of A088713 at index $n+1$. Prove that there exists a unique total array $T$ satisfying the recurrence and a unique $F$ satisfying the normalized series equation. Prove also that there is a unique sequence $b\\colon\\mathbb N\\to\\mathbb N$ whose series $\\sum_{m\\ge 0} b(m)X^m$, with coefficients viewed in $\\mathbb Q$, satisfies that equation and normalization. Show that $b(0)=1$, that $[X^m]F=b(m)$ for every $m\\ge 0$, and that\n\n$$\nT(n,0)=b(n+1)\\qquad\\text{for every } n\\ge 0.\n$$",
+          "title": "Kurkov’s first-column conjecture linking OEIS A392095 and A088713",
+          "value": "The identity connects the two-variable array recurrence to a single formal power series and determines the array’s first column from its coefficients."
+        },
+        "zh": {
+          "statement": "OEIS A392095 所用的数组 $T\\colon\\mathbb N\\times\\mathbb N\\to\\mathbb N$ 对所有 $n,k\\ge 0$ 满足下列规则。\n\n$$\nT(0,k)=1,\\qquad T(n+1,k)=T(n,k+1)+\\sum_{j=0}^{k}T(n,j)T(k-j,0).\n$$\n\nOEIS A088713 的生成级数 $F\\in\\mathbb Q[[X]]$ 由下列条件指定。\n\n$$\nF(0)=1,\\qquad F\\bigl(XF(X)^{-1}\\bigr)=(1-X)^{-1}.\n$$\n\n式中逆元均指形式幂级数的乘法逆元。内层级数因含因子 $X$ 而常数项为零，因此可对外层 $F$ 作形式代入。\n\nKurkov 猜想，首列元素 $T(n,0)$ 等于 A088713 中下标为 $n+1$ 的项。证明满足上述递推的全域数组 $T$ 存在且唯一，满足上述归一化方程的 $F$ 也存在且唯一。再证明存在唯一的数列 $b\\colon\\mathbb N\\to\\mathbb N$，使得系数视为有理数的级数 $\\sum_{m\\ge 0} b(m)X^m$ 满足同一方程及归一化条件。证明 $b(0)=1$，对每个 $m\\ge 0$ 有 $[X^m]F=b(m)$，并且\n\n$$\nT(n,0)=b(n+1)\\qquad\\text{对所有 } n\\ge 0.\n$$",
+          "title": "Kurkov 关于 OEIS A392095 首列与 A088713 的猜想",
+          "value": "该等式把二元数组递推同一个形式幂级数联系起来，并由该级数的系数确定数组首列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS A392095 FORMULA (%F), “Conjecture: A(n,0) = A088713(n+1).” NAME (%N) gives the recurrence and the all-ones row at index zero. The first index in OFFSET (%O) is 0.",
+        "path": "README.md",
+        "prior_credit": "Kurkov posed the first-column identity in OEIS A392095. Hanna supplied the defining generating-series equation in OEIS A088713. The fixed TrureTuring declaration result proves the identity at every natural index, as well as existence and uniqueness of the array, the normalized rational series and its natural coefficient sequence.",
+        "revision": "421255a91ecf18838fd196150f77bd8f34a6e5c8",
+        "sha256": "a0fe7634405250fa8098290dae1b8e5bc1a14d77f9cdbd376073c5c991f6f100"
+      },
+      "state": "preparing",
+      "target_digest": "def1f5b53bd92ad13fff7c1d800110c34de05c567a7c02b77310c597e7e9b9e5"
+    }
+  }
 }
